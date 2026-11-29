@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ventra Capital</title>
+<meta name="description" content="Ventra Capital — a private holding company spanning venture capital, real estate development, business strategy, marketing services, and private equity consulting.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;0,6..96,700;1,6..96,500&family=Manrope:wght@300;400;500;600;700;800&display=swap">
+<style>
+
+body{margin:0}
+html{scroll-behavior:smooth}
+a{color:#C9A227;text-decoration:none}
+a:hover{color:#E8C766}
+*{box-sizing:border-box}
+.nav-link{position:relative; transition:color .15s ease}
+.nav-link:hover{color:#E8C766 !important}
+.nav-link::after{content:""; position:absolute; left:0; bottom:-4px; height:1px; width:100%; background:linear-gradient(90deg,#E8C766,#C9A227); transform:scaleX(0); transform-origin:left; transition:transform .25s ease}
+.nav-link:hover::after{transform:scaleX(1)}
+.pf-card{transition:border-color .25s ease, transform .25s ease, box-shadow .25s ease}
+.pf-card:hover{border-color:rgba(201,205,210,0.35); transform:translateY(-5px); box-shadow:0 16px 36px rgba(0,0,0,0.38)}
+.cap-tile{transition:border-color .25s ease, transform .25s ease, box-shadow .25s ease, background .25s ease}
+.cap-tile:hover{border-color:rgba(201,162,39,0.45); transform:translateY(-5px); background:rgba(201,205,210,0.07); box-shadow:0 16px 36px rgba(0,0,0,0.38)}
+.cap-tile:hover svg{filter:drop-shadow(0 0 6px rgba(232,199,102,0.55))}
+.cap-tile svg{transition:filter .25s ease}
+@keyframes slowSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes slowSpinOffset{from{transform:rotate(45deg)}to{transform:rotate(405deg)}}
+.spin-slow{animation:slowSpin 70s linear infinite}
+.spin-slow-diamond{animation:slowSpinOffset 90s linear infinite}
+@keyframes drift{0%,100%{background-position:0 0, 0 0, 0 0, 0 0}50%{background-position:30px 20px, -30px -20px, 0 0, 0 0}}
+.cap-bg{animation:drift 22s ease-in-out infinite}
+@keyframes drift2{0%,100%{background-position:0 0}50%{background-position:40px 40px}}
+.portfolio-bg{animation:drift2 26s ease-in-out infinite}
+@keyframes framePulse{0%,100%{box-shadow:0 20px 60px rgba(0,0,0,0.5), 0 0 0 rgba(232,199,102,0)}50%{box-shadow:0 20px 60px rgba(0,0,0,0.5), 0 0 34px rgba(232,199,102,0.25)}}
+.frame-pulse{animation:framePulse 4.5s ease-in-out infinite}
+.cta-arrow{display:inline-block; transition:transform .25s ease}
+a.cta-glow:hover .cta-arrow{transform:translateX(4px)}
+@keyframes lineShimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+.hdr-rule-shimmer{background:linear-gradient(90deg,#8C6D15,#E8C766,#C9CDD2,#8C6D15); background-size:200% 100%; animation:lineShimmer 6s linear infinite}
+@keyframes sheensweep{0%{transform:translateX(-60%)}100%{transform:translateX(60%)}}
+.hero-sheen{animation:sheensweep 10s ease-in-out infinite alternate}
+@keyframes heroCycle{0%{opacity:0}3.5%{opacity:1}14%{opacity:1}17.5%{opacity:0}100%{opacity:0}}
+@keyframes kenBurns{0%{transform:scale(1)}100%{transform:scale(1.08)}}
+.hero-bg-img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 60%; display:block; filter:saturate(0.9) contrast(1.05); opacity:0; animation:heroCycle 36s ease-in-out infinite, kenBurns 36s ease-in-out infinite alternate;}
+.hero-bg-img:nth-child(1){animation-delay:0s, 0s}
+.hero-bg-img:nth-child(2){animation-delay:-6s, -6s}
+.hero-bg-img:nth-child(3){animation-delay:-12s, -12s}
+.hero-bg-img:nth-child(4){animation-delay:-18s, -18s}
+.hero-bg-img:nth-child(5){animation-delay:-24s, -24s}
+.hero-bg-img:nth-child(6){animation-delay:-30s, -30s}
+@keyframes fadeUp{from{opacity:0; transform:translateY(20px)}to{opacity:1; transform:translateY(0)}}
+.fade-up{opacity:0; animation:fadeUp .8s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.icon-float{display:inline-block; animation:floatY 3.6s ease-in-out infinite}
+@keyframes ctaGlow{0%,100%{box-shadow:0 6px 18px rgba(201,162,39,0.25)}50%{box-shadow:0 10px 30px rgba(201,162,39,0.55)}}
+.cta-glow{animation:ctaGlow 2.8s ease-in-out infinite}
+.cta-glow:hover{animation-play-state:paused; transform:translateY(-1px)}
+@keyframes underlineGrow{from{width:0}to{width:48px}}
+.hdr-rule{display:block; height:2px; background:linear-gradient(90deg,#E8C766,#C9A227); width:0; animation:underlineGrow .9s ease-out forwards; animation-delay:.3s}
+.logo-grid-bg{position:absolute; top:-60%; left:-60%; width:220%; height:220%; background-image:url(assets/ventra-wordmark.png); background-repeat:repeat; background-size:280px 100px; opacity:0.05; transform:rotate(-18deg); pointer-events:none; animation:logoDrift 50s linear infinite}
+@keyframes logoDrift{0%{background-position:0 0}100%{background-position:560px 200px}}
+.nav-logo{transition:filter .25s ease, transform .25s ease}
+.nav-logo:hover{filter:drop-shadow(0 0 10px rgba(232,199,102,0.55)); transform:scale(1.03)}
+@keyframes bounceDown{0%,100%{transform:translateY(0); opacity:.55}50%{transform:translateY(8px); opacity:1}}
+.scroll-cue{animation:bounceDown 2.2s ease-in-out infinite}
+.footer-logo{transition:filter .25s ease}
+.footer-logo:hover{filter:drop-shadow(0 0 10px rgba(232,199,102,0.45))}
+.pf-logo-box{transition:transform .25s ease}
+.pf-card:hover .pf-logo-box{transform:scale(1.05)}
+@keyframes titleShimmer{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+.title-shimmer{background-size:200% auto; animation:titleShimmer 5s linear infinite}
+@keyframes particleRise{0%{transform:translateY(0) scale(1); opacity:0}10%{opacity:1}90%{opacity:.7}100%{transform:translateY(-140px) scale(.4); opacity:0}}
+.hero-particle{position:absolute; border-radius:50%; background:radial-gradient(circle, rgba(232,199,102,0.9), rgba(232,199,102,0) 70%); pointer-events:none; animation:particleRise linear infinite}
+.cta-glow{position:relative; overflow:hidden}
+.cta-glow::before{content:""; position:absolute; top:0; left:-40%; width:40%; height:100%; background:linear-gradient(100deg, transparent, rgba(255,255,255,0.55), transparent); transform:skewX(-20deg); animation:ctaSheen 3.2s ease-in-out infinite}
+@keyframes ctaSheen{0%{left:-40%}100%{left:130%}}
+.footer-divider{background:linear-gradient(90deg, transparent, rgba(201,162,39,0.4), rgba(201,205,210,0.4), transparent); background-size:200% 100%; animation:lineShimmer 7s linear infinite}
+.pf-card{position:relative}
+.pf-card::before{content:""; position:absolute; top:-1px; left:8%; right:8%; height:2px; background:linear-gradient(90deg, transparent, rgba(255,255,255,0.7), transparent); background-size:60% 100%; background-repeat:no-repeat; background-position:-60% 0; opacity:0; transition:opacity .25s ease}
+.pf-card:hover::before{opacity:1; animation:borderSheen 1.4s ease-in-out}
+@keyframes borderSheen{0%{background-position:-60% 0}100%{background-position:160% 0}}
+
+/* VAULT INTRO */
+.vault-overlay{position:fixed; inset:0; z-index:999; display:flex; align-items:center; justify-content:center; background:#060606; animation:vaultOverlayOff 0s linear forwards; animation-delay:3.6s}
+@keyframes vaultOverlayOff{to{visibility:hidden; pointer-events:none}}
+.vault-panel{position:absolute; top:0; width:50%; height:100%; overflow:hidden; background:radial-gradient(circle at 50% 50%, #1b1b1b, #090909 75%); animation-fill-mode:forwards; animation-timing-function:cubic-bezier(.78,0,.22,1); animation-duration:1.1s; animation-delay:2.3s}
+.vault-left{left:0; border-right:1px solid rgba(201,162,39,0.4); box-shadow:inset -40px 0 60px rgba(0,0,0,0.5); animation-name:vaultSlideLeft}
+.vault-right{right:0; border-left:1px solid rgba(201,162,39,0.4); box-shadow:inset 40px 0 60px rgba(0,0,0,0.5); animation-name:vaultSlideRight}
+@keyframes vaultSlideLeft{to{transform:translateX(-100%)}}
+@keyframes vaultSlideRight{to{transform:translateX(100%)}}
+.vault-flash{position:absolute; width:120px; height:120px; border-radius:50%; background:radial-gradient(circle, rgba(255,241,201,0.9), rgba(232,199,102,0) 70%); opacity:0; animation:vaultFlash .7s ease-out forwards; animation-delay:2.25s}
+@keyframes vaultFlash{0%{opacity:0; transform:scale(.4)}35%{opacity:1}100%{opacity:0; transform:scale(6)}}
+.vault-core{position:relative; z-index:2; width:240px; height:240px; display:flex; align-items:center; justify-content:center; animation:vaultCoreOut .8s ease forwards; animation-delay:2.25s}
+@keyframes vaultCoreOut{to{opacity:0; transform:scale(1.35)}}
+.vault-bezel{position:absolute; inset:-16px; border-radius:50%; background:repeating-conic-gradient(from 0deg, #cfd2d6 0deg 1.4deg, #1b1b1b 1.4deg 3deg); box-shadow:0 0 0 2px rgba(201,162,39,0.45), 0 14px 34px rgba(0,0,0,0.65), inset 0 0 10px rgba(0,0,0,0.5); z-index:1}
+.vault-dial{position:absolute; inset:0; border-radius:50%; background:radial-gradient(circle at 32% 28%, #333 0%, #141414 55%, #0a0a0a 100%); box-shadow:inset 0 0 26px rgba(0,0,0,0.85), 0 0 0 2px rgba(201,162,39,0.55); z-index:2; animation:vaultDialSpin 2.2s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes vaultDialSpin{to{transform:rotate(640deg)}}
+.vault-mark{position:absolute; top:50%; left:50%; width:2px; height:11px; margin-left:-1px; margin-top:-96px; background:rgba(201,205,210,0.55); transform-origin:50% 96px}
+.vault-num{position:absolute; top:50%; left:50%; margin-left:-12px; margin-top:-82px; width:24px; text-align:center; font-size:11px; font-weight:600; color:rgba(226,229,232,0.75); transform-origin:50% 82px; font-family:'Manrope', sans-serif}
+.vault-index{position:absolute; top:-13px; left:50%; width:0; height:0; border-left:6px solid transparent; border-right:6px solid transparent; border-top:13px solid #E8C766; transform:translateX(-50%); z-index:4; filter:drop-shadow(0 1px 3px rgba(0,0,0,0.6))}
+.vault-badge{position:relative; z-index:3; width:98px; height:98px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:radial-gradient(circle at 35% 30%, #3a3a3a, #0d0d0d 72%); box-shadow:inset 0 2px 5px rgba(255,255,255,0.12), inset 0 -10px 20px rgba(0,0,0,0.65), 0 0 0 2px rgba(201,162,39,0.5), 0 0 22px rgba(201,162,39,0.22)}
+.vault-icon{position:relative; z-index:3; width:46px; height:auto; animation:vaultIconGlow 2.3s ease-in-out infinite}
+@keyframes vaultIconGlow{0%,100%{filter:drop-shadow(0 0 4px rgba(232,199,102,0.35))}50%{filter:drop-shadow(0 0 16px rgba(232,199,102,0.75))}}
+.vault-label{position:absolute; bottom:-42px; left:50%; transform:translateX(-50%); font-size:11px; letter-spacing:0.28em; text-transform:uppercase; color:#9BA0A6; white-space:nowrap; animation:vaultLabelFade 2.3s ease forwards}
+@keyframes vaultLabelFade{0%{opacity:.5}70%{opacity:.5}100%{opacity:0}}
+.portfolio-bg{position:absolute; inset:0; pointer-events:none; background-image:
+    radial-gradient(640px 420px at 88% -8%, rgba(201,162,39,0.14), transparent 60%),
+    radial-gradient(560px 380px at -6% 92%, rgba(155,160,166,0.10), transparent 60%),
+    linear-gradient(rgba(201,205,210,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,205,210,0.06) 1px, transparent 1px);
+  background-size:auto, auto, 64px 64px, 64px 64px;
+  -webkit-mask-image:linear-gradient(180deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.55) 55%, transparent 96%);
+  mask-image:linear-gradient(180deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.55) 55%, transparent 96%);
+}
+.portfolio-diag{position:absolute; top:-10%; right:-6%; width:520px; height:520px; border:1px solid rgba(201,162,39,0.14); border-radius:50%; pointer-events:none;}
+.portfolio-diag::after{content:""; position:absolute; inset:60px; border:1px solid rgba(201,205,210,0.10); border-radius:50%;}
+.cap-bg{position:absolute; inset:0; pointer-events:none; opacity:0.5; background-image:repeating-linear-gradient(45deg, rgba(201,162,39,0.07) 0px, rgba(201,162,39,0.07) 1px, transparent 1px, transparent 46px), repeating-linear-gradient(-45deg, rgba(201,205,210,0.06) 0px, rgba(201,205,210,0.06) 1px, transparent 1px, transparent 46px);
+  -webkit-mask-image:radial-gradient(ellipse 85% 100% at 50% 50%, rgba(0,0,0,0.9), transparent 92%);
+  mask-image:radial-gradient(ellipse 85% 100% at 50% 50%, rgba(0,0,0,0.9), transparent 92%);
+}
+.cap-diamond{position:absolute; bottom:-14%; left:-8%; width:380px; height:380px; border:1px solid rgba(201,205,210,0.12); transform:rotate(45deg); pointer-events:none;}
+.cap-diamond::after{content:""; position:absolute; inset:46px; border:1px solid rgba(201,162,39,0.14);}
+
+</style>
+</head>
+<body>
+<div style="width: 100%; min-height: 100vh; background: #0A0A0A; color: #D7DADD; font-family: 'Manrope', sans-serif; display: flex; flex-direction: column;">
+
+  <!-- VAULT INTRO -->
+  <div class="vault-overlay" aria-hidden="true">
+    <div class="vault-panel vault-left"><div class="logo-grid-bg"></div></div>
+    <div class="vault-panel vault-right"><div class="logo-grid-bg"></div></div>
+    <div class="vault-flash"></div>
+    <div class="vault-core">
+      <div class="vault-bezel"></div>
+      <div class="vault-dial">
+        <span class="vault-mark" style="transform:rotate(0deg)"></span>
+        <span class="vault-mark" style="transform:rotate(18deg)"></span>
+        <span class="vault-mark" style="transform:rotate(36deg)"></span>
+        <span class="vault-mark" style="transform:rotate(54deg)"></span>
+        <span class="vault-mark" style="transform:rotate(72deg)"></span>
+        <span class="vault-mark" style="transform:rotate(90deg)"></span>
+        <span class="vault-mark" style="transform:rotate(108deg)"></span>
+        <span class="vault-mark" style="transform:rotate(126deg)"></span>
+        <span class="vault-mark" style="transform:rotate(144deg)"></span>
+        <span class="vault-mark" style="transform:rotate(162deg)"></span>
+        <span class="vault-mark" style="transform:rotate(180deg)"></span>
+        <span class="vault-mark" style="transform:rotate(198deg)"></span>
+        <span class="vault-mark" style="transform:rotate(216deg)"></span>
+        <span class="vault-mark" style="transform:rotate(234deg)"></span>
+        <span class="vault-mark" style="transform:rotate(252deg)"></span>
+        <span class="vault-mark" style="transform:rotate(270deg)"></span>
+        <span class="vault-mark" style="transform:rotate(288deg)"></span>
+        <span class="vault-mark" style="transform:rotate(306deg)"></span>
+        <span class="vault-mark" style="transform:rotate(324deg)"></span>
+        <span class="vault-mark" style="transform:rotate(342deg)"></span>
+        <span class="vault-num" style="transform:rotate(0deg)">0</span>
+        <span class="vault-num" style="transform:rotate(36deg)">10</span>
+        <span class="vault-num" style="transform:rotate(72deg)">20</span>
+        <span class="vault-num" style="transform:rotate(108deg)">30</span>
+        <span class="vault-num" style="transform:rotate(144deg)">40</span>
+        <span class="vault-num" style="transform:rotate(180deg)">50</span>
+        <span class="vault-num" style="transform:rotate(216deg)">60</span>
+        <span class="vault-num" style="transform:rotate(252deg)">70</span>
+        <span class="vault-num" style="transform:rotate(288deg)">80</span>
+        <span class="vault-num" style="transform:rotate(324deg)">90</span>
+      </div>
+      <div class="vault-index"></div>
+      <div class="vault-badge"><img class="vault-icon" src="assets/ventra-icon.png" alt="Ventra Capital"></div>
+      <div class="vault-label">Unlocking</div>
+    </div>
+  </div>
+
+  <!-- top accent line -->
+  <div class="hdr-rule-shimmer" style="width: 100%; height: 3px; flex-shrink: 0;"></div>
+
+  <!-- NAV -->
+  <nav style="position: sticky; top: 0; z-index: 10; width: 100%; background: rgba(9,9,9,0.92); backdrop-filter: blur(8px); border-bottom: 1px solid rgba(201,205,210,0.14); display: flex; align-items: center; justify-content: space-between; padding: 20px 6%;">
+    <img class="nav-logo" src="assets/ventra-wordmark.png" alt="Ventra Capital" style="height: 44px; width: auto; display: block;">
+    <div style="display: flex; gap: 32px; font-size: 14px; font-weight: 500; color: #C9CDD2;">
+      <a href="#capabilities" class="nav-link" style="color: #C9CDD2;">Capabilities</a>
+      <a href="#portfolio" class="nav-link" style="color: #C9CDD2;">Portfolio</a>
+      <a href="#contact" class="nav-link" style="color: #C9CDD2;">Contact</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section style="position: relative; width: 100%; min-height: 680px; overflow: hidden; background: #060606;">
+
+    <!-- Cleveland skyline photo background (rotating) -->
+    <div style="position: absolute; inset: 0; z-index: 0; overflow: hidden;">
+      <img class="hero-bg-img" src="assets/hero-main.jpg" alt="Cleveland skyline at night">
+      <img class="hero-bg-img" src="assets/cle1.jpg" alt="Cleveland skyline at sunset with the Hope Memorial Bridge">
+      <img class="hero-bg-img" src="assets/cle2.jpg" alt="Cleveland skyline with the Hope Memorial Bridge">
+      <img class="hero-bg-img" src="assets/cle3.jpg" alt="Cleveland skyline at night with Veterans Memorial Bridge">
+      <img class="hero-bg-img" src="assets/cle4.jpg" alt="Cleveland skyline at dusk over the river">
+      <img class="hero-bg-img" src="assets/cle7-highway.jpg" alt="Cleveland highway light trails at dusk with downtown skyline">
+      <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6,6,6,0.78) 0%, rgba(6,6,6,0.38) 26%, rgba(6,6,6,0.28) 55%, rgba(6,6,6,0.92) 100%);"></div>
+      <div class="hero-sheen" style="position: absolute; inset: 0; background: linear-gradient(100deg, transparent 42%, rgba(232,199,102,0.10) 50%, transparent 58%); mix-blend-mode: screen; pointer-events: none;"></div>
+      <div class="hero-particle" style="left: 8%; bottom: 10%; width: 4px; height: 4px; animation-duration: 9s; animation-delay: 0s;"></div>
+      <div class="hero-particle" style="left: 22%; bottom: 20%; width: 3px; height: 3px; animation-duration: 12s; animation-delay: 2s;"></div>
+      <div class="hero-particle" style="left: 38%; bottom: 6%; width: 5px; height: 5px; animation-duration: 10s; animation-delay: 4.5s;"></div>
+      <div class="hero-particle" style="left: 56%; bottom: 16%; width: 3px; height: 3px; animation-duration: 11s; animation-delay: 1.2s;"></div>
+      <div class="hero-particle" style="left: 71%; bottom: 8%; width: 4px; height: 4px; animation-duration: 13s; animation-delay: 6s;"></div>
+      <div class="hero-particle" style="left: 85%; bottom: 22%; width: 3px; height: 3px; animation-duration: 9.5s; animation-delay: 3.4s;"></div>
+      <div class="hero-particle" style="left: 93%; bottom: 4%; width: 4px; height: 4px; animation-duration: 10.5s; animation-delay: 5s;"></div>
+    </div>
+
+    <!-- hero content -->
+    <div style="position: relative; z-index: 1; width: 100%; max-width: 1200px; margin: 0 auto; padding: 150px 6% 140px; display: flex; flex-direction: column; gap: 24px;">
+      <div class="fade-up" style="font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; background: linear-gradient(90deg, #E8C766, #C9A227); -webkit-background-clip: text; background-clip: text; color: transparent; animation-delay: 2.5s;">A Private Holding Company</div>
+      <h1 class="fade-up" style="margin: 0; font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: clamp(40px, 6vw, 72px); line-height: 1.05; letter-spacing: -0.01em; max-width: 820px; color: #EDEFF1; animation-delay: 2.63s;">Capital, strategy, and operations behind a growing <span style="background: linear-gradient(90deg, #C9CDD2, #8C9096); -webkit-background-clip: text; background-clip: text; color: transparent;">family of companies</span>.</h1>
+      <p class="fade-up" style="margin: 0; font-size: 19px; line-height: 1.6; max-width: 640px; color: #B3B7BC; animation-delay: 2.77s;">A private holding company spanning venture capital, real estate development, business strategy and development, marketing services, and private equity consulting.</p>
+      <div class="fade-up" style="display: flex; align-items: center; gap: 16px; margin-top: 12px; flex-wrap: wrap; animation-delay: 2.91s;">
+        <a href="#portfolio" class="cta-glow" style="display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(135deg, #E8C766, #C9A227 55%, #9C7A1D); color: #0A0A0A; font-weight: 700; font-size: 15px; padding: 14px 26px; border-radius: 4px; transition: transform .15s ease;">View the Portfolio <span class="cta-arrow">→</span></a>
+        <div style="font-size: 14px; color: #9BA0A6;">David George &nbsp;·&nbsp; CEO &amp; Founder &nbsp;·&nbsp; Cleveland, Ohio</div>
+      </div>
+    </div>
+
+    <a href="#capabilities" class="scroll-cue" style="position: absolute; z-index: 1; left: 50%; bottom: 26px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 4px; color: #C9CDD2; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;">
+      <span>Scroll</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </section>
+
+  <!-- CAPABILITIES -->
+  <section id="capabilities" style="position: relative; width: 100%; background: #121212; border-top: 1px solid rgba(201,205,210,0.14); border-bottom: 1px solid rgba(201,205,210,0.14); overflow: hidden;">
+    <div class="cap-bg"></div>
+    <div class="cap-diamond spin-slow-diamond"></div>
+    <div style="position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: 90px 6%;">
+      <div style="font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #C9A227; margin-bottom: 14px;">What We Do</div>
+      <h2 style="margin: 0 0 14px; font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: clamp(28px, 3.4vw, 40px); color: #EDEFF1; max-width: 680px; letter-spacing: -0.01em;">Six disciplines, one holding structure.</h2>
+      <span class="hdr-rule" style="margin: 0 0 48px;"></span>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px;">
+
+        <div class="fade-up cap-tile" style="animation-delay:0s; display: flex; flex-direction: column; gap: 14px; padding: 28px; background: rgba(201,205,210,0.045); border: 1px solid rgba(201,205,210,0.14); border-top: 2px solid #C9A227; border-radius: 8px;">
+          <svg class="icon-float" style="animation-delay:0s" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#E8C766" stroke-width="1.6" aria-hidden="true"><path d="M3 17l5-5 4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 7h5v5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h3 style="margin: 0; font-size: 17px; font-weight: 600; color: #EDEFF1;">Venture Capital</h3>
+          <p style="margin: 0; font-size: 14.5px; line-height: 1.55; color: #9BA0A6;">Capital and operating support for early-stage and growth-stage companies.</p>
+        </div>
+
+        <div class="fade-up cap-tile" style="animation-delay:.1s; display: flex; flex-direction: column; gap: 14px; padding: 28px; background: rgba(201,205,210,0.045); border: 1px solid rgba(201,205,210,0.14); border-top: 2px solid #C9CDD2; border-radius: 8px;">
+          <svg class="icon-float" style="animation-delay:.3s" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C9CDD2" stroke-width="1.6" aria-hidden="true"><path d="M4 21V9l8-6 8 6v12" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 21v-7h6v7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h3 style="margin: 0; font-size: 17px; font-weight: 600; color: #EDEFF1;">Real Estate Development</h3>
+          <p style="margin: 0; font-size: 14.5px; line-height: 1.55; color: #9BA0A6;">Developing and repositioning commercial and residential property.</p>
+        </div>
+
+        <div class="fade-up cap-tile" style="animation-delay:.2s; display: flex; flex-direction: column; gap: 14px; padding: 28px; background: rgba(201,205,210,0.045); border: 1px solid rgba(201,205,210,0.14); border-top: 2px solid #C9A227; border-radius: 8px;">
+          <svg class="icon-float" style="animation-delay:.6s" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#E8C766" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18" /></svg>
+          <h3 style="margin: 0; font-size: 17px; font-weight: 600; color: #EDEFF1;">Business Strategy &amp; Development</h3>
+          <p style="margin: 0; font-size: 14.5px; line-height: 1.55; color: #9BA0A6;">Taking new ventures from concept to scalable, repeatable operations.</p>
+        </div>
+
+        <div class="fade-up cap-tile" style="animation-delay:.3s; display: flex; flex-direction: column; gap: 14px; padding: 28px; background: rgba(201,205,210,0.045); border: 1px solid rgba(201,205,210,0.14); border-top: 2px solid #C9CDD2; border-radius: 8px;">
+          <svg class="icon-float" style="animation-delay:.9s" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C9CDD2" stroke-width="1.6" aria-hidden="true"><path d="M3 11l15-7v16L3 13" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 13v5a2 2 0 0 0 2 2h1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h3 style="margin: 0; font-size: 17px; font-weight: 600; color: #EDEFF1;">Marketing Services</h3>
+          <p style="margin: 0; font-size: 14.5px; line-height: 1.55; color: #9BA0A6;">Brand, creative, and growth marketing delivered through the in-house agency.</p>
+        </div>
+
+        <div class="fade-up cap-tile" style="animation-delay:.4s; display: flex; flex-direction: column; gap: 14px; padding: 28px; background: rgba(201,205,210,0.045); border: 1px solid rgba(201,205,210,0.14); border-top: 2px solid #C9A227; border-radius: 8px;">
+          <svg class="icon-float" style="animation-delay:1.2s" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#E8C766" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          <h3 style="margin: 0; font-size: 17px; font-weight: 600; color: #EDEFF1;">Private Equity Consulting</h3>
+          <p style="margin: 0; font-size: 14.5px; line-height: 1.55; color: #9BA0A6;">Advising on acquisitions, governance, and operations across portfolio companies.</p>
+        </div>
+
+        <div class="fade-up cap-tile" style="animation-delay:.5s; display: flex; flex-direction: column; gap: 14px; padding: 28px; background: rgba(201,205,210,0.045); border: 1px solid rgba(201,205,210,0.14); border-top: 2px solid #C9CDD2; border-radius: 8px;">
+          <svg class="icon-float" style="animation-delay:1.5s" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C9CDD2" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="18" cy="8" r="3"/><path d="M3 20c0-3 2.5-5 5-5s5 2 5 5" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 20c0-3 2.5-5 5-5s3.5 1.2 4.2 2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h3 style="margin: 0; font-size: 17px; font-weight: 600; color: #EDEFF1;">Business Relations</h3>
+          <p style="margin: 0; font-size: 14.5px; line-height: 1.55; color: #9BA0A6;">Heavily invested in building and maintaining the relationships, partnerships, and networks that move every venture forward.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section id="portfolio" style="position: relative; width: 100%; overflow: hidden;">
+    <div class="portfolio-bg"></div>
+    <div class="portfolio-diag spin-slow"></div>
+    <div style="position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: 100px 6%;">
+    <div style="font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #C9A227; margin-bottom: 14px;">The Portfolio</div>
+    <h2 style="margin: 0 0 14px; font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: clamp(28px, 3.4vw, 40px); color: #EDEFF1; max-width: 720px; letter-spacing: -0.01em;">The Flex Family of Companies, and the rest of the portfolio.</h2>
+    <span class="hdr-rule" style="margin: 0 0 16px;"></span>
+    <p style="margin: 0 0 48px; font-size: 16px; line-height: 1.6; max-width: 680px; color: #9BA0A6;">A growing group of operating companies across home services, automotive, marketing, and consumer brands — each run independently, all backed by Ventra Capital.</p>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px;">
+
+      <div class="pf-card fade-up" style="animation-delay:0s; display: flex; flex-direction: column; gap: 12px; padding: 30px; background: #121212; border: 1px solid rgba(201,205,210,0.14); border-top: 2px solid #E7E9EB; border-radius: 10px;">
+        <div style="font-size: 11.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #E7E9EB;">Home Services</div>
+        <h3 style="margin: 0; font-size: 19px; font-weight: 600; color: #EDEFF1;">Flex Residential</h3>
+        <p style="margin: 0; font-size: 14.5px; line-height: 1.55; color: #9BA0A6; flex-grow: 1;">Residential home-services company serving Greater Cleveland, OH — power washing, house and window cleaning, yard and snow services, gutter and bin cleaning, and more.</p>
+        <a href="https://www.teamflexresidential.com" target="_blank" rel="noopener" style="font-size: 14px; font-weight: 600; margin-top: 6px; color: #E7E9EB;">teamflexresidential.com ↗</a>
+      </div>
+
+      <div class="pf-card fade-up" style="animation-delay:.08s; display: flex; flex-direction: column; gap: 12px; padding: 30px; background: #121212; border: 1px solid rgba(201,205,210,0.14); border-top: 2px solid #E7E9EB; border-radius: 10px;">
+        <div style="font-size: 11.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #E7E9EB;">Automotive</div>
+        <h3 style="margin: 0; font-size: 19px; font-weight: 600; color: #EDEFF1;">Flex Details</h3>
+        <p style="margin: 0; font-size: 14.5px; line-height: 1.55; color: #9BA0A6; flex-grow: 1;">Mobile and in-shop auto detailing and ceramic coating, with a strong dealer-fleet program serving dealership groups across Northeast Ohio.</p>
+        <a href="https://www.flexdetails.com" target="_blank" rel="noopener" style="font-size: 14px; font-weight: 600; margin-top: 6px; color: #E7E9EB;">flexdetails.com ↗</a>
+      </div>
+
+      <div class="pf-card fade-up" style="animation-delay:.16s; display: flex; flex-direction: column; gap: 12px; padding: 30px; background: #121212; border: 1px solid rgba(201,205,210,0.14); border-top: 2px solid #E7E9EB; border-radius: 10px;">
+        <div style="font-size: 11.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #E7E9EB;">Automotive</div>
+        <h3 style="margin: 0; font-size: 19px; font-weight: 600; color: #EDEFF1;">Flex Tints</h3>
+        <p style="margin: 0; font-size: 14.5px; line-height: 1.55; color: #9BA0A6; flex-grow: 1;">Window film and tinting across auto, residential, commercial, and marine applications.</p>
+        <a href="https://www.flextints.com" target="_blank" rel="noopener" style="font-size: 14px; font-weight: 600; margin-top: 6px; color: #E7E9EB;">flextints.com ↗</a>
+      </div>
+
+      <div class="pf-card fade-up" style="animation-delay:.2s; display: flex; flex-direction: column; gap: 12px; padding: 30px; background: #121212; border: 1px solid rgba(201,205,210,0.14); border-top: 2px solid #E7E9EB; border-radius: 10px;">
+        <div style="font-size: 11.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #E7E9EB;">Automotive</div>
+        <h3 style="margin: 0; font-size: 19px; font-weight: 600; color: #EDEFF1;">Flex Mechanics</h3>
+        <p style="margin: 0; font-size: 14.5px; line-height: 1.55; color: #9BA0A6; flex-grow: 1;">The repair and maintenance shop of Flex Auto Group, working alongside Flex Details and Flex Tints under one roof.</p>
+        <a href="https://www.flexmechanicsllc.com" target="_blank" rel="noopener" style="font-size: 14px; font-weight: 600; margin-top: 6px; color: #E7E9EB;">flexmechanicsllc.com ↗</a>
+      </div>
+
+      <div class="pf-card fade-up" style="animation-delay:.24s; display: flex; flex-direction: column; gap: 12px; padding: 30px; background: #121212; border: 1px solid rgba(201,205,210,0.14); border-top: 2px solid #E7E9EB; border-radius: 10px;">
+        <div style="font-size: 11.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #E7E9EB;">Commercial Services</div>
+        <h3 style="margin: 0; font-size: 19px; font-weight: 600; color: #EDEFF1;">Flex Commercial Services</h3>
+        <p style="margin: 0; font-size: 14.5px; line-height: 1.55; color: #9BA0A6; flex-grow: 1;">Commercial cleaning for property managers, real estate firms, and agents across Northeast Ohio.</p>
+        <a href="https://www.flexcommercialservices.com" target="_blank" rel="noopener" style="font-size: 14px; font-weight: 600; margin-top: 6px; color: #E7E9EB;">flexcommercialservices.com ↗</a>
+      </div>
+
+      <div class="pf-card fade-up" style="animation-delay:.32s; display: flex; flex-direction: column; gap: 12px; padding: 30px; background: #121212; border: 1px solid rgba(201,205,210,0.14); border-top: 2px solid #E7E9EB; border-radius: 10px;">
+        <div style="font-size: 11.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #E7E9EB;">Apparel</div>
+        <h3 style="margin: 0; font-size: 19px; font-weight: 600; color: #EDEFF1;">WearSavori</h3>
+        <p style="margin: 0; font-size: 14.5px; line-height: 1.55; color: #9BA0A6; flex-grow: 1;">Apparel and lifestyle brand under the Savori name.</p>
+        <a href="https://www.wearsavori.com" target="_blank" rel="noopener" style="font-size: 14px; font-weight: 600; margin-top: 6px; color: #E7E9EB;">wearsavori.com ↗</a>
+      </div>
+
+      <div class="pf-card fade-up" style="animation-delay:.4s; display: flex; flex-direction: column; gap: 12px; padding: 30px; background: #121212; border: 1px solid rgba(201,205,210,0.14); border-top: 2px solid #3A2415; border-radius: 10px;">
+        <div style="font-size: 11.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #C9772E;">Food &amp; Beverage</div>
+        <h3 style="margin: 0; font-size: 19px; font-weight: 600; color: #EDEFF1;">Monaco's Coffee Co.</h3>
+        <p style="margin: 0; font-size: 14.5px; line-height: 1.55; color: #9BA0A6; flex-grow: 1;">Specialty coffee roaster with retail, event catering, and general distribution divisions.</p>
+        <a href="https://www.monacoscoffeeco.com" target="_blank" rel="noopener" style="font-size: 14px; font-weight: 600; margin-top: 6px; color: #C9772E;">monacoscoffeeco.com ↗</a>
+      </div>
+
+      <div class="pf-card fade-up" style="animation-delay:.48s; display: flex; flex-direction: column; gap: 12px; padding: 30px; background: #121212; border: 1px solid rgba(201,205,210,0.14); border-top: 2px solid #9BA0A6; border-radius: 10px;">
+        <div style="font-size: 11.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #B23A55;">Marketing &amp; Media</div>
+        <h3 style="margin: 0; font-size: 19px; font-weight: 600; color: #EDEFF1;">Savori Media</h3>
+        <p style="margin: 0; font-size: 14.5px; line-height: 1.55; color: #9BA0A6; flex-grow: 1;">Full-service marketing agency — branding, creative, media buying, and billboard advertising, serving clients nationwide.</p>
+        <a href="https://www.savorimedia.com" target="_blank" rel="noopener" style="font-size: 14px; font-weight: 600; margin-top: 6px; color: #B23A55;">savorimedia.com ↗</a>
+      </div>
+
+      <div class="pf-card fade-up" style="animation-delay:.56s; display: flex; flex-direction: column; gap: 12px; padding: 30px; background: #121212; border: 1px solid rgba(201,205,210,0.14); border-radius: 10px;">
+        <div class="pf-logo-box" style="background: #FAF8F4; border-radius: 8px; padding: 12px 16px; width: fit-content;">
+          <img src="assets/awakening-angels-logo.png" alt="Awakening Angels" style="height: 36px; width: auto; display: block;">
+        </div>
+        <div style="font-size: 11.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #C9CDD2;">Charity &amp; Philanthropy</div>
+        <h3 style="margin: 0; font-size: 19px; font-weight: 600; color: #EDEFF1;">Awakening Angels</h3>
+        <p style="margin: 0; font-size: 14.5px; line-height: 1.55; color: #9BA0A6; flex-grow: 1;">A charitable foundation supporting its community outreach programs. David George serves as one of its Chairmen.</p>
+        <a href="https://www.awakeningangels.org" target="_blank" rel="noopener" style="font-size: 14px; font-weight: 600; margin-top: 6px; color: #C9CDD2;">awakeningangels.org ↗</a>
+      </div>
+
+      <div class="pf-card fade-up" style="animation-delay:.64s; display: flex; flex-direction: column; gap: 12px; padding: 30px; background: #121212; border: 1px solid rgba(201,205,210,0.14); border-radius: 10px;">
+        <div class="pf-logo-box" style="background: #FAF8F4; border-radius: 8px; padding: 12px 16px; width: fit-content;">
+          <img src="assets/summer-place-logo.png" alt="Summer Place" style="height: 42px; width: auto; display: block;">
+        </div>
+        <div style="font-size: 11.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #C9A227;">Hospitality</div>
+        <h3 style="margin: 0; font-size: 19px; font-weight: 600; color: #EDEFF1;">Summer Place</h3>
+        <p style="margin: 0; font-size: 14.5px; line-height: 1.55; color: #9BA0A6; flex-grow: 1;">A hospitality destination brand. David George is a part owner.</p>
+        <a href="https://www.summerplacecle.com" target="_blank" rel="noopener" style="font-size: 14px; font-weight: 600; margin-top: 6px; color: #C9A227;">summerplacecle.com ↗</a>
+      </div>
+
+    </div>
+
+    <p style="margin: 40px 0 0; font-size: 14.5px; color: #8A8E93; font-style: italic;">The Ventra Capital portfolio continues to grow — new ventures are added as they launch.</p>
+    </div>
+  </section>
+
+  <!-- LEADERSHIP -->
+  <section style="position: relative; width: 100%; background: #0C0C0C; border-top: 1px solid rgba(201,205,210,0.14); border-bottom: 1px solid rgba(201,205,210,0.14); overflow: hidden;">
+    <div class="logo-grid-bg"></div>
+    <div style="position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: 130px 6%; display: flex; align-items: center; gap: 72px; flex-wrap: wrap; justify-content: center;">
+
+      <div class="fade-up frame-pulse" style="padding: 6px; border-radius: 18px; background: linear-gradient(135deg, #E8C766, #9BA0A6 50%, #6F7378); flex-shrink: 0;">
+        <img src="assets/david-headshot.jpg" alt="David George" style="width: 300px; height: 380px; object-fit: cover; object-position: center 18%; border-radius: 14px; display: block;">
+      </div>
+
+      <div class="fade-up" style="animation-delay:.12s; display: flex; flex-direction: column; gap: 14px; max-width: 580px; min-width: 280px;">
+        <div style="font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #C9A227;">Leadership</div>
+        <h3 style="margin: 0; font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: clamp(34px, 3.6vw, 48px); line-height: 1.1; color: #F2F3F4; letter-spacing: -0.01em;">David George</h3>
+        <div class="title-shimmer" style="font-size: 15px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; background: linear-gradient(90deg, #E8C766, #C9A227, #E8C766); -webkit-background-clip: text; background-clip: text; color: transparent;">CEO &amp; Founder, Ventra Capital</div>
+        <span class="hdr-rule" style="margin: 6px 0 2px;"></span>
+        <p style="margin: 0; font-size: 17px; line-height: 1.75; color: #BDC1C6;">The founder and operator behind every company in the Ventra Capital portfolio — building each venture from the ground up, from first-year startups to established, multi-location businesses across Cleveland and beyond.</p>
+        <p style="margin: 4px 0 0; font-size: 14px; letter-spacing: 0.03em; color: #8A8E93;">Cleveland, Ohio</p>
+        <a href="https://www.linkedin.com/in/david-george-5b0901442/" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 14px; font-weight: 600; color: #C9CDD2; width: fit-content;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.94 5a2 2 0 1 1-4 0 2 2 0 0 1 4 0zM7 8.48H3.06V21H7V8.48zm6.32 0H9.4V21h3.87v-6.56c0-3.66 4.77-3.96 4.77 0V21h3.88v-7.93c0-6.17-7.06-5.94-8.65-2.91V8.48z"/></svg>
+          Connect on LinkedIn
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT / FOOTER -->
+  <footer id="contact" style="width: 100%; background: #121212; border-top: 1px solid rgba(201,205,210,0.14); margin-top: auto;">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 70px 6% 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px;">
+      <div class="fade-up" style="display: flex; flex-direction: column; gap: 10px; max-width: 420px;">
+        <img class="footer-logo" src="assets/ventra-wordmark.png" alt="Ventra Capital" style="height: 64px; width: auto; display: block;">
+        <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #9BA0A6;">David George, CEO &amp; Founder</p>
+        <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #9BA0A6;">8110 Lake Ave, Cleveland, Ohio 44102</p>
+      </div>
+      <div class="fade-up" style="animation-delay:.1s; display: flex; flex-direction: column; gap: 10px; padding-left: 32px; border-left: 1px solid rgba(201,205,210,0.14);">
+        <div style="font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #C9A227;">Contact</div>
+        <p style="margin: 0; font-size: 14px; color: #9BA0A6;">Personal: 216-952-4631</p>
+        <p style="margin: 0; font-size: 14px; color: #9BA0A6;">Work: 216-560-8676</p>
+        <p style="margin: 0; font-size: 14px; color: #9BA0A6;">8110 Lake Ave, Cleveland, OH 44102</p>
+      </div>
+    </div>
+    <div class="footer-divider" style="height: 1px; margin: 0 6%;"></div>
+    <div style="padding: 22px 6%; text-align: center; font-size: 13px; color: #6E7277;">© 2026 Ventra Capital. All rights reserved.</div>
+  </footer>
+
+</div>
+</body>
+</html>
